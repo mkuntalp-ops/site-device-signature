@@ -1,0 +1,38 @@
+seed: 1337
+
+data:
+  ptbxl_root: ${PTBXL_ROOT}
+  mimic_root: ${MIMIC_ECG_ROOT}
+  chapman_root: ${CHAPMAN_ROOT}
+  code15_root: ${CODE15_ROOT}
+  sampling_rate: 100
+  band_hz: [0.5, 4, 8, 15, 40]
+  max_gap_hours: 48
+
+classes: [NORM, MI, STTC, CD, HYP]
+
+gates:
+  min_repeat_patients: 10000
+  min_pairs_same_label: 2000
+  min_pairs_diff_label: 2000
+  min_cart_values: 5
+  max_cart_share: 0.60
+  min_cart_probe_auroc: 0.70
+
+splits:
+  n_folds: 10
+  test_fraction: 0.2
+
+probe:
+  classifier: logistic
+  c: 1.0
+  n_splits: 5
+
+attribution:
+  methods: [saliency, gradient_x_input, integrated_gradients, smoothgrad, occlusion]
+  ig_steps: 16
+  occlusion_window: 25
+  occlusion_stride: 12
+
+monitor:
+  bands: [[0.5, 4], [4, 8], [8, 15], [15, 40]]
