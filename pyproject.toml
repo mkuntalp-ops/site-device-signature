@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "site-signature"
+version = "0.1.0"
+description = "Acquisition site/device signature auditing and label-free explanation monitoring for AI-ECG"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scikit-learn>=1.3",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+signals = ["wfdb>=4.1", "scipy>=1.11"]
+deep = ["torch>=2.2"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+site-signature = "site_signature.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
