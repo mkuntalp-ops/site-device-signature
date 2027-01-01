@@ -286,6 +286,9 @@ def main(argv: list[str] | None = None) -> int:
     gates_parser.add_argument("--max-gap-hours", type=float, default=None)
     gates_parser.add_argument("--with-probe", action="store_true")
     gates_parser.add_argument("--nrows", type=int, default=None)
+    gates_parser.add_argument("--n-patients", type=int, default=300)
+    gates_parser.add_argument("--records-per-patient", type=int, default=4)
+    gates_parser.add_argument("--device-strength", type=float, default=0.8)
 
     doctor_parser = subparsers.add_parser("doctor", help="inventory a disk for known ECG datasets")
     doctor_parser.add_argument("--root", required=True)
@@ -311,6 +314,9 @@ def main(argv: list[str] | None = None) -> int:
             max_gap_hours=args.max_gap_hours,
             with_probe=args.with_probe,
             nrows=args.nrows,
+            n_patients=args.n_patients,
+            records_per_patient=args.records_per_patient,
+            device_strength=args.device_strength,
         )
         print(gates_lib.render_markdown(report, args.dataset))
         return 0
